@@ -1,0 +1,32 @@
+# Build output
+build/
+iso/
+
+# Kernel images
+*.bin
+*.iso
+*.img
+
+# Object files
+*.o
+*.a
+*.elf
+
+# Temporary files
+*.tmp
+*.log
+
+# Editor files
+*~
+*.swp
+*.swo
+
+# VSCode
+.vscode/
+
+# Neovim / Vim
+*.session
+
+# OS files
+.DS_Store
+Thumbs.db
