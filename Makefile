@@ -19,4 +19,10 @@ build/kernel.bin: build/boot.o build/kernel.o build/print.o
 	ld $(LDFLAGS) -T linker.ld -o build/kernel.bin build/boot.o build/kernel.o build/print.o
 
 run: all
-	qemu-system-i386 -kernel build/kernel.bin
+	mkdir -p iso/boot/grub
+	cp build/kernel.bin iso/boot/
+	cp boot/grub.cfg iso/boot/grub/
+
+	grub-mkrescue -o rtos.iso iso
+
+	qemu-system-i386 -cdrom rtos.iso
